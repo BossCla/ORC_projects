@@ -9,7 +9,7 @@ from report import pdf_report
 
 st.set_page_config(page_title='MEET | Surface Lab',page_icon='♨️',layout='wide')
 st.title('MEET | Geothermal Surface Engineering Lab')
-st.caption('M1 – Installations de surface · TD non noté · Rendu PDF obligatoire')
+st.caption('M1 – Installations de surface · Version test 01.12.26')
 refs={
  'CORDIS – bilan final MEET (2018–2022)':'https://cordis.europa.eu/project/id/792037/reporting/fr',
  'Éditorial du numéro spécial MEET (2022)':'https://doi.org/10.3390/geosciences12090341',
