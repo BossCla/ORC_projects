@@ -3,7 +3,7 @@ Application pédagogique indépendante inspirée des résultats publics du proje
 
 
 ## Déroulement pédagogique
-Voir l'onglet Mission & sources : recherche guidée, bilan manuel, ORC, refroidissement, échangeurs, chaleur directe, PAC, cascades, analyses de sensibilité, recommandation par contexte. Trois contextes minimum. PDF obligatoire, sans note ni barème. Le PDF inclut les scénarios sauvegardés et les réponses ; joindre les graphiques exportés et schémas manuscrits au besoin. Les données de session peuvent disparaître après fermeture ou redémarrage ; exporter régulièrement le CSV et le PDF. L'onglet enseignant est public et ne contient pas de corrigé confidentiel.
+Voir l'onglet Mission & sources : recherche guidée, bilan manuel, ORC, refroidissement, échangeurs, chaleur directe, PAC, cascades, analyses de sensibilité, recommandation par contexte. Le PDF inclut les scénarios sauvegardés et les réponses ; joindre les graphiques exportés et schémas manuscrits au besoin. Les données de session peuvent disparaître après fermeture ou redémarrage ; exporter régulièrement le CSV et le PDF.
 
 ## Limites scientifiques
 - Tous les paramètres numériques des sept scénarios sont pédagogiques et modifiables. Les statuts et la nature des sites s'appuient sur les sources publiques listées dans l'app. Hesse hors MEET ; Göttingen prospectif.
