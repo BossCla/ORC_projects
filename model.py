@@ -16,6 +16,7 @@ class Inputs:
 # All numerical presets are illustrative, not site measurements.
 SITES = {
  'Soultz-sous-Forêts | granite fracturé': (Inputs(hot=160,flow=30,reinj=65,dp=18,orc_out=85), 'EGS : refroidissement supplémentaire et dépôts; fonctionnement à faible température de réinjection étudié par MEET.'),
+ 'Soultz-sous-Forêts | ORC additionnel, chaleur résiduelle': (Inputs(hot=65,flow=30,cp=3.9,rho=1050,reinj=50,dp=.5,orc_out=61.5,orc_cap=40,heat_cap=500,supply=45,ret=30,ambient=25,cond_approach=5), 'Scénario pédagogique proche du point nominal D6.3, tableau 5. Frontière de calcul : aval de l’ORC principal ; le pompage attribué est incrémental et hypothétique.'),
  'Grásteinn | volcanique': (Inputs(hot=115,flow=5,cp=4.18,rho=990,reinj=55,dp=3,orc_out=75,orc_cap=40,heat_cap=500,supply=60,ret=35), 'Mini-ORC sur eau chaude; arbitrage entre électricité et chaleur agricole.'),
  'Krauma | volcanique': (Inputs(hot=90,flow=7,cp=4.18,rho=990,reinj=35,dp=2,orc_out=55,orc_cap=40,heat_cap=700,supply=50,ret=30), 'Chaleur résiduelle et usage thermal; modèle monophasique, non pas centrale vapeur.'),
  'Chaunoy | sédimentaire, puits pétrolier': (Inputs(hot=92,flow=6,reinj=50,dp=3,orc_out=65,orc_cap=20,heat_cap=400,supply=55,ret=35), 'Coproduction eau-huile; débit d’eau uniquement, pompage incrémental à discuter.'),

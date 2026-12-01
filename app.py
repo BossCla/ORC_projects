@@ -6,37 +6,18 @@ import plotly.graph_objects as go
 from dataclasses import replace,asdict
 from model import Inputs,SITES,MODES,solve,validate
 from report import pdf_report
-import hmac
-
-if not st.session_state.get("authenticated", False):
-
-    st.title("🔒 Accès réservé – Module de Géothermie GEOLIN/PHYLTRE")
-    st.info("Saisissez le mot de passe communiqué en cours.")
-
-    with st.form("login"):
-        password = st.text_input(
-            "Mot de passe",
-            type="password"
-        )
-        submitted = st.form_submit_button("Connexion")
-
-    if submitted:
-        if hmac.compare_digest(password, st.secrets["password"]):
-            st.session_state["authenticated"] = True
-            st.rerun()
-        else:
-            st.error("Mot de passe incorrect.")
-
-    st.stop()
+from meet_ui import show_meet
+from meet_data import D39,D65
 
 st.set_page_config(page_title='MEET | Surface Lab',page_icon='♨️',layout='wide')
 st.title('MEET | Geothermal Surface Engineering Lab')
-st.caption('M1 – Installations de surface · Version test 01.12.26')
+st.caption('M1 – Installations de surface · TD non noté · Rendu PDF obligatoire')
 refs={
  'CORDIS – bilan final MEET (2018–2022)':'https://cordis.europa.eu/project/id/792037/reporting/fr',
  'Éditorial du numéro spécial MEET (2022)':'https://doi.org/10.3390/geosciences12090341',
  'MEET D6.3 – adaptation des ORC':'https://www.meet-h2020.com/wp-content/uploads/2021/12/MEET_Deliverable_D6.3_15102020_VF.pdf',
- 'MEET D3.10 – réinjection froide':'https://www.meet-h2020.com/wp-content/uploads/2021/12/MEET_WP3_D3.10_vf.pdf',
+ 'MEET D3.9 – modélisation et réinjection froide':D39,
+ 'MEET D6.5 – chaleur supplémentaire':D65,
  'MEET – liste des résultats et publications':'https://cordis.europa.eu/project/id/792037/results',
  'Corrosion des échangeurs géothermiques (2021)':'https://doi.org/10.3390/geosciences11120498'}
 with st.sidebar:
@@ -75,7 +56,7 @@ i=Inputs(hot,flow,cp,rho,reinj,dp,pump_eff,ambient,cond_approach,pinch,orc_out,e
 try: r=solve(i,mode)
 except ValueError as e: st.error(str(e)); st.stop()
 st.info('Les données numériques sont des scénarios pédagogiques inspirés de MEET, et non des données d’exploitation certifiées. Modèle monophasique à propriétés constantes.')
-tabs=st.tabs(['Mission & sources','Simulateur','Comparer les architectures','Sensibilité','Technologies & équations','Rendu PDF','Enseignant'])
+tabs=st.tabs(['Mission & sources','Simulateur','Comparer les architectures','Sensibilité','Technologies & équations','Rendu PDF','Enseignant','Livrables MEET & données publiées'])
 with tabs[0]:
     st.subheader('Mission : choisir une architecture de surface adaptée à la ressource')
     st.write('En groupes de 2 à 4 ou individuellement, comparez au minimum trois contextes géologiques. Argumentez le compromis chaleur / électricité / consommation des auxiliaires. Durée indicative : 5 à 6 h.')
@@ -91,7 +72,7 @@ with tabs[0]:
 
 **F – Synthèse (45 min).** Comparer vos résultats à la littérature ; enregistrer au moins trois scénarios et télécharger le PDF. Ajouter au besoin vos figures et calculs manuscrits au PDF final. Aucun barème.''')
     for label,url in refs.items(): st.markdown(f'- [{label}]({url})')
-    st.caption('MEET a testé des unités de 20 kW électriques à Chaunoy et Cazaux, et de 40 kW en Islande (bilan CORDIS). À Soultz, le projet a étudié la réinjection jusqu’à 40 °C ; ce n’est pas une température universellement admissible.')
+    st.caption('MEET a testé des unités de 20 kW électriques à Chaunoy et Cazaux, et de 40 kW en Islande (bilan CORDIS). À Soultz, MEET a étudié la possibilité d’une réinjection plus froide ; distinguer les objectifs, les essais et les limites réellement validées. Voir le nouvel onglet Livrables MEET & données publiées.')
 with tabs[1]:
     st.subheader(mode)
     c=st.columns(4)
@@ -170,3 +151,6 @@ with tabs[6]:
 - La réinjection minimale est une contrainte à justifier par la géochimie et la durabilité du réservoir ; elle n’est pas seulement une variable économique.
 - Les scénarios ne représentent pas les performances mesurées de MEET. Demander aux étudiants de vérifier les hypothèses par les livrables et les articles.''')
     st.write('Résidu du bilan thermique (kW) :',round(r['balance_kw'],9)); st.write('Entrées du scénario :',asdict(i))
+
+with tabs[7]:
+    show_meet()

@@ -33,3 +33,12 @@ def test_season():
 
 def test_pdf():
     assert pdf_report('Hesse','Test',[{'label':'Test','flow':1.2}],{'Conclusion':'Énergie & chaleur'})[:4]==b'%PDF'
+
+def test_meet_benchmarks():
+    from meet_data import ROWS, eta_pct, reversible_fraction
+    assert len(ROWS)==6
+    assert round(eta_pct(ROWS[1]),1)==4.7
+    assert round(eta_pct(ROWS[3]),1)==5.3
+    assert round(eta_pct(ROWS[5]),1)==2.2
+    assert all(0<eta_pct(r)<100 for r in ROWS)
+    assert all(reversible_fraction(r,5)>0 for r in ROWS)
