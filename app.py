@@ -6,6 +6,28 @@ import plotly.graph_objects as go
 from dataclasses import replace,asdict
 from model import Inputs,SITES,MODES,solve,validate
 from report import pdf_report
+import hmac
+
+if not st.session_state.get("authenticated", False):
+
+    st.title("🔒 Accès réservé – Module de Géothermie GEOLIN/PHYLTRE")
+    st.info("Saisissez le mot de passe communiqué en cours.")
+
+    with st.form("login"):
+        password = st.text_input(
+            "Mot de passe",
+            type="password"
+        )
+        submitted = st.form_submit_button("Connexion")
+
+    if submitted:
+        if hmac.compare_digest(password, st.secrets["password"]):
+            st.session_state["authenticated"] = True
+            st.rerun()
+        else:
+            st.error("Mot de passe incorrect.")
+
+    st.stop()
 
 st.set_page_config(page_title='MEET | Surface Lab',page_icon='♨️',layout='wide')
 st.title('MEET | Geothermal Surface Engineering Lab')
