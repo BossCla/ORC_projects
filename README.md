@@ -1,20 +1,6 @@
 # MEET | Geothermal Surface Engineering Lab
-TD M1 en français, non noté, avec rendu PDF. Application pédagogique indépendante inspirée des résultats publics du projet européen MEET (H2020, GA 792037). Ne constitue pas un outil officiel MEET ni un logiciel de dimensionnement industriel.
+Application pédagogique indépendante inspirée des résultats publics du projet européen MEET (H2020, GA 792037). Ne constitue pas un outil officiel MEET ni un logiciel de dimensionnement industriel.
 
-## Déploiement GitHub et Streamlit Community Cloud
-1. Décompresser l'archive, créer un dépôt GitHub (par exemple `meet-surface-lab`) et y déposer **le contenu** du dossier, y compris `.streamlit` et `.github` si souhaité. `app.py` et `requirements.txt` doivent être à la racine du dépôt. Un dépôt public facilite l'accès.
-2. Aller sur https://share.streamlit.io/ et se connecter avec GitHub. Créer une application, choisir le dépôt et la branche `main`, puis le fichier `app.py`. Choisir Python 3.12 dans les options avancées si disponible. Déployer.
-3. Ouvrir l'URL de l'application et vérifier les onglets, les graphiques et l'export PDF avant de transmettre le lien Moodle. Aucun secret, compte étudiant ou clé API nécessaire.
-
-### Local
-```bash
-python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run app.py
-```
-Tests : `pip install pytest && python -m pytest -q`.
 
 ## Déroulement pédagogique
 Voir l'onglet Mission & sources : recherche guidée, bilan manuel, ORC, refroidissement, échangeurs, chaleur directe, PAC, cascades, analyses de sensibilité, recommandation par contexte. Trois contextes minimum. PDF obligatoire, sans note ni barème. Le PDF inclut les scénarios sauvegardés et les réponses ; joindre les graphiques exportés et schémas manuscrits au besoin. Les données de session peuvent disparaître après fermeture ou redémarrage ; exporter régulièrement le CSV et le PDF. L'onglet enseignant est public et ne contient pas de corrigé confidentiel.
